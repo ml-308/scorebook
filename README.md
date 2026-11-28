@@ -8,7 +8,12 @@
 
 ## 下载
 
-到 [Releases](https://github.com/ml-308/scorebook/releases/latest) 下载 `ScoreBook-1.0.0-win-x64.zip`，解压后双击 `ScoreBook.exe`；自包含单文件，无需安装 .NET。
+到 [Releases](https://github.com/ml-308/scorebook/releases/latest) 下载：
+
+- **`ScoreBook-1.0.0-setup.exe`**（推荐）— Inno Setup 安装包，装完有开始菜单与（可选）桌面快捷方式，带卸载入口。
+- **`ScoreBook-1.0.0-win-x64.zip`** — 绿色版，解压后双击 `ScoreBook.exe`。
+
+两者都是自包含单文件，无需安装 .NET。
 
 ## 功能
 

@@ -8,10 +8,13 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>ScoreBook</AssemblyName>
     <RootNamespace>ScoreBook.App</RootNamespace>
-    <ApplicationIcon />
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <Version>1.0.0</Version>
     <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
   </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ScoreBook.Core\ScoreBook.Core.csproj" />
   </ItemGroup>

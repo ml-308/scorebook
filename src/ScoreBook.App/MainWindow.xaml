@@ -6,6 +6,7 @@
         xmlns:views="clr-namespace:ScoreBook.App.Views"
         xmlns:vm="clr-namespace:ScoreBook.App.ViewModels"
         Title="成绩册 ScoreBook" Height="820" Width="1320"
+        Icon="Assets/app.ico"
         MinHeight="640" MinWidth="1000"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None" ResizeMode="CanResize"
