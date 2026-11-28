@@ -6,6 +6,10 @@
 
 ![总览](docs/screenshots/page-dashboard.png)
 
+## 下载
+
+到 [Releases](https://github.com/ml-308/scorebook/releases/latest) 下载 `ScoreBook-1.0.0-win-x64.zip`，解压后双击 `ScoreBook.exe`；自包含单文件，无需安装 .NET。
+
 ## 功能
 
 - **一次考试最多 9 门科目**，达到上限后「添加科目」自动禁用并提示。
