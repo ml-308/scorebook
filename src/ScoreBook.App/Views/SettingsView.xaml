@@ -1,0 +1,136 @@
+<UserControl x:Class="ScoreBook.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:ScoreBook.App.Infra">
+    <UserControl.Resources>
+        <infra:EqualsToBoolConverter x:Key="EqBool" />
+        <infra:BoolToVisibilityConverter x:Key="BoolVis" />
+    </UserControl.Resources>
+
+    <StackPanel>
+        <TextBlock Text="设置" Style="{StaticResource Display}" />
+        <TextBlock Text="数据存在哪里、长什么样、怎么带走，都在这里。" Style="{StaticResource Muted}" Margin="0,8,0,22" />
+
+        <!-- 数据位置 -->
+        <Border Style="{StaticResource Card}" Padding="22,18">
+            <StackPanel>
+                <TextBlock Text="数据存储位置" Style="{StaticResource NumTitle}" FontSize="17" />
+                <TextBlock Text="所有成绩保存在一个 JSON 文件里，可以放在任何你喜欢的文件夹（包括网盘同步目录）。"
+                           Style="{StaticResource Caption}" Margin="0,4,0,14" />
+
+                <Border Background="{DynamicResource InputFill}" CornerRadius="8" Padding="14,10">
+                    <StackPanel>
+                        <TextBlock Text="{Binding FileFolder}" Style="{StaticResource Body}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding FileName}" Style="{StaticResource Caption}" />
+                    </StackPanel>
+                </Border>
+
+                <WrapPanel Margin="0,14,0,0">
+                    <Button Style="{StaticResource BtnGhost}" Content="更改位置" Margin="0,0,8,8"
+                            Command="{Binding ChangeLocationCommand}" />
+                    <Button Style="{StaticResource BtnGhost}" Content="打开其他文件" Margin="0,0,8,8"
+                            Command="{Binding OpenFileCommand}" />
+                    <Button Style="{StaticResource BtnGhost}" Content="新建数据文件" Margin="0,0,8,8"
+                            Command="{Binding NewFileCommand}" />
+                    <Button Style="{StaticResource BtnGhost}" Content="打开所在文件夹" Margin="0,0,8,8"
+                            Command="{Binding OpenFolderCommand}" />
+                    <Button Style="{StaticResource BtnPrimary}" Content="立即保存" Margin="0,0,8,8"
+                            Command="{Binding SaveNowCommand}" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- 最近打开 -->
+        <Border Style="{StaticResource Card}" Padding="22,18" Margin="0,16,0,0">
+            <StackPanel>
+                <TextBlock Text="最近打开" Style="{StaticResource NumTitle}" FontSize="17" />
+                <ItemsControl ItemsSource="{Binding RecentFiles}" Margin="0,10,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource BtnText}" HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Left" Margin="0,2,0,0"
+                                    Content="{Binding}"
+                                    Command="{Binding DataContext.OpenRecentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <!-- 备份与写入 -->
+        <Border Style="{StaticResource Card}" Padding="22,18" Margin="0,16,0,0">
+            <StackPanel>
+                <TextBlock Text="自动保存与备份" Style="{StaticResource NumTitle}" FontSize="17" />
+                <TextBlock Text="编辑后 600 毫秒自动落盘；每次覆盖前把旧文件轮转成备份，最多保留 10 份。"
+                           Style="{StaticResource Caption}" Margin="0,4,0,14" />
+
+                <Grid>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="开启备份轮转" Style="{StaticResource Body}" />
+                        <TextBlock Text="{Binding BackupText}" Style="{StaticResource Caption}" />
+                    </StackPanel>
+                    <Button Style="{StaticResource BtnGhost}" Content="切换" HorizontalAlignment="Right"
+                            Command="{Binding ToggleBackupCommand}" />
+                </Grid>
+
+                <Border Height="1" Background="{DynamicResource BorderSoft}" Margin="0,14" />
+
+                <Grid>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="当前保存状态" Style="{StaticResource Body}" />
+                        <TextBlock Text="{Binding SaveState}" Style="{StaticResource Caption}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding DataSizeText}" Style="{StaticResource Muted}" HorizontalAlignment="Right"
+                               VerticalAlignment="Center" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- 导入导出 -->
+        <Border Style="{StaticResource Card}" Padding="22,18" Margin="0,16,0,0">
+            <StackPanel>
+                <TextBlock Text="导入 / 导出" Style="{StaticResource NumTitle}" FontSize="17" />
+                <TextBlock Text="CSV 一行一科目，Excel 可以直接打开；JSON 是完整的备份格式。"
+                           Style="{StaticResource Caption}" Margin="0,4,0,14" />
+                <WrapPanel>
+                    <Button Style="{StaticResource BtnGhost}" Content="导出 CSV" Margin="0,0,8,8"
+                            Command="{Binding ExportCsvCommand}" />
+                    <Button Style="{StaticResource BtnGhost}" Content="导出 JSON" Margin="0,0,8,8"
+                            Command="{Binding ExportJsonCommand}" />
+                    <Button Style="{StaticResource BtnGhost}" Content="导入 CSV" Margin="0,0,8,8"
+                            Command="{Binding ImportCsvCommand}" />
+                </WrapPanel>
+                <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,0" TextWrapping="Wrap"
+                           Text="CSV 表头：考试名称,考试日期,考试类型,备注,科目,得分,总分,班级排名,班级人数,年级排名,年级人数,是否赋分,赋分得分,赋分总分,赋分班级排名,赋分年级排名,班级均分,年级均分" />
+            </StackPanel>
+        </Border>
+
+        <!-- 主题 + 关于 -->
+        <Border Style="{StaticResource Card}" Padding="22,18" Margin="0,16,0,0">
+            <StackPanel>
+                <TextBlock Text="外观" Style="{StaticResource NumTitle}" FontSize="17" />
+                <TextBlock Text="配色取自 mlttc.bond：一个强调绿 + 一组暖灰，深浅两套主题。" Style="{StaticResource Caption}" Margin="0,4,0,12" />
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton Style="{StaticResource Chip}" Content="浅色" GroupName="theme2"
+                                 IsChecked="{Binding ThemeMode, Mode=OneWay, Converter={StaticResource EqBool}, ConverterParameter=light}"
+                                 Command="{Binding SetThemeCommand}" CommandParameter="light" />
+                    <RadioButton Style="{StaticResource Chip}" Content="深色" GroupName="theme2"
+                                 IsChecked="{Binding ThemeMode, Mode=OneWay, Converter={StaticResource EqBool}, ConverterParameter=dark}"
+                                 Command="{Binding SetThemeCommand}" CommandParameter="dark" />
+                    <RadioButton Style="{StaticResource Chip}" Content="跟随系统" GroupName="theme2" Margin="0"
+                                 IsChecked="{Binding ThemeMode, Mode=OneWay, Converter={StaticResource EqBool}, ConverterParameter=system}"
+                                 Command="{Binding SetThemeCommand}" CommandParameter="system" />
+                </StackPanel>
+
+                <Border Height="1" Background="{DynamicResource BorderSoft}" Margin="0,16" />
+
+                <TextBlock Text="成绩册 ScoreBook 1.0" Style="{StaticResource Body}" FontWeight="SemiBold" />
+                <TextBlock Style="{StaticResource Caption}" Margin="0,4,0,0"
+                           Text="C# / .NET 8 / WPF · 单机离线 · 无第三方依赖 · 一次考试最多 9 门科目" />
+                <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,0" TextWrapping="Wrap"
+                           Text="快捷键：Ctrl+N 新建考试 · Ctrl+S 保存 · Ctrl+F 搜索 · Ctrl+Z 撤销 · Esc 关闭面板" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

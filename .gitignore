@@ -1,0 +1,32 @@
+# 构建输出
+bin/
+obj/
+publish/
+dist/
+*.pdb
+
+# 自检 / 冒烟测试产物
+selftest-out/
+publish-out/
+publish-out2/
+publish-out3/
+dist-out/
+run.log
+*.log.txt
+apphost-out.txt
+apphost-err.txt
+perr.txt
+pout.txt
+err.txt
+out.txt
+
+# 本地数据与设置
+scorebook.json
+*.json.bak.*
+settings.json
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
