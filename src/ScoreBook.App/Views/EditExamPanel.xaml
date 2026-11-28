@@ -55,7 +55,7 @@
                             <TextBlock Text="考试日期" Style="{StaticResource Label}" />
                             <TextBox Style="{StaticResource InputFlat}" Tag="YYYY-MM-DD，可留空"
                                      Text="{Binding EditingExam.DateInput, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBlock Text="日期格式无法识别，请用 2026-11-08" Style="{StaticResource Caption}"
+                            <TextBlock Text="日期格式无法识别，可用 2026-11-08 / 2026/11/8 / 20261108 / 2026年11月8日" Style="{StaticResource Caption}"
                                        Foreground="{DynamicResource WarningInk}" Margin="0,4,0,0"
                                        Visibility="{Binding DateInputInvalid, Converter={StaticResource BoolVis}}" />
                         </StackPanel>

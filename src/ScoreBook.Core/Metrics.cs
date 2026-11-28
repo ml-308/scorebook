@@ -44,4 +44,42 @@ public static class Meta
     }
 
     public static bool IsEmpty(string? s) => string.IsNullOrWhiteSpace(s);
+
+    /// <summary>日期可接受的写法。</summary>
+    public static readonly string[] DateFormats =
+    {
+        "yyyy-M-d", "yyyy/M/d", "yyyy.M.d", "yyyyMMdd",
+        "yyyy年M月d日", "yy-M-d"
+    };
+
+    /// <summary>把全角数字/标点换成半角，并去掉首尾空白与中间空格。</summary>
+    public static string NormalizeDigits(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return "";
+        var sb = new System.Text.StringBuilder(text.Length);
+        foreach (var ch in text.Trim())
+        {
+            sb.Append(ch switch
+            {
+                >= '０' and <= '９' => (char)('0' + (ch - '０')),
+                '－' or '—' => '-',
+                '．' => '.',
+                '／' => '/',
+                '　' => ' ',
+                _ => ch
+            });
+        }
+        return sb.ToString().Replace(" ", "");
+    }
+
+    /// <summary>宽松解析日期：2026-11-08 / 2026/11/8 / 20261108 / 2026年11月8日。</summary>
+    public static bool TryParseDate(string? text, out DateTime value)
+    {
+        value = default;
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        var normalized = NormalizeDigits(text);
+        return DateTime.TryParseExact(normalized, DateFormats,
+            System.Globalization.CultureInfo.InvariantCulture,
+            System.Globalization.DateTimeStyles.None, out value);
+    }
 }

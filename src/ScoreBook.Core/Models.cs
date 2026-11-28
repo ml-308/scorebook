@@ -195,13 +195,19 @@ public sealed class Exam : ObservableObject
         {
             _dateRaw = value;
             var text = (value ?? "").Trim();
-            if (text.Length == 0) { Date = null; OnPropertyChanged(); OnPropertyChanged(nameof(DateInputInvalid)); return; }
+            if (text.Length == 0)
+            {
+                _dateRaw = null;
+                Date = null;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(DateInputInvalid));
+                return;
+            }
 
-            var formats = new[] { "yyyy-MM-dd", "yyyy-M-d", "yyyy/M/d", "yyyy/MM/dd", "yyyyMMdd", "yyyy.MM.dd", "yyyy.M.d" };
-            if (DateTime.TryParseExact(text, formats, System.Globalization.CultureInfo.InvariantCulture,
-                    System.Globalization.DateTimeStyles.None, out var parsed))
+            if (Meta.TryParseDate(text, out var parsed))
             {
                 Date = parsed;
+                _dateRaw = null;   // 解析成功后按 yyyy-MM-dd 归一化显示
             }
             OnPropertyChanged();
             OnPropertyChanged(nameof(DateInputInvalid));
@@ -215,9 +221,10 @@ public sealed class Exam : ObservableObject
         {
             var text = (_dateRaw ?? "").Trim();
             if (text.Length == 0) return false;
-            var formats = new[] { "yyyy-MM-dd", "yyyy-M-d", "yyyy/M/d", "yyyy/MM/dd", "yyyyMMdd", "yyyy.MM.dd", "yyyy.M.d" };
-            return !DateTime.TryParseExact(text, formats, System.Globalization.CultureInfo.InvariantCulture,
-                System.Globalization.DateTimeStyles.None, out _);
+            if (Meta.TryParseDate(text, out _)) return false;
+            // 只有输入看起来像「日期片段」时才提示，避免刚输入第一个字符就报警
+            var normalized = Meta.NormalizeDigits(text);
+            return normalized.Length >= 8 || normalized.Contains('-') || normalized.Contains('/') || normalized.Contains('.');
         }
     }
 

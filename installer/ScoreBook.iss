@@ -1,10 +1,10 @@
 ; 成绩册 ScoreBook 安装脚本（Inno Setup 6）
 ; 编译：iscc installer\ScoreBook.iss
-; 产物：installer\Output\ScoreBook-1.0.1-setup.exe
+; 产物：installer\Output\ScoreBook-1.1.10-setup.exe
 
 #define AppName "成绩册 ScoreBook"
 #define AppShortName "ScoreBook"
-#define AppVersion "1.0.1"
+#define AppVersion "1.1.10"
 #define AppPublisher "ml-308"
 #define AppUrl "https://github.com/ml-308/scorebook"
 #define AppExe "ScoreBook.exe"
