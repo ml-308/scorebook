@@ -5,9 +5,9 @@
         xmlns:infra="clr-namespace:ScoreBook.App.Infra"
         xmlns:views="clr-namespace:ScoreBook.App.Views"
         xmlns:vm="clr-namespace:ScoreBook.App.ViewModels"
-        Title="成绩册 ScoreBook" Height="820" Width="1320"
+        Title="成绩册 ScoreBook" Height="780" Width="1200"
         Icon="Assets/app.ico"
-        MinHeight="640" MinWidth="1000"
+        MinHeight="600" MinWidth="920"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None" ResizeMode="CanResize"
         Background="{DynamicResource BgPage}"
@@ -131,17 +131,17 @@
             <Grid Grid.Column="1">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0"
                               Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=dashboard}">
-                    <views:DashboardView Margin="32,24,32,28" />
+                    <views:DashboardView Margin="28,22,28,26" />
                 </ScrollViewer>
-                <views:RecordsView x:Name="RecordsHost" Margin="32,24,32,10"
+                <views:RecordsView x:Name="RecordsHost" Margin="28,22,28,10"
                                    Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=records}" />
                 <ScrollViewer VerticalScrollBarVisibility="Auto"
                               Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=trends}">
-                    <views:TrendsView Margin="32,24,32,28" />
+                    <views:TrendsView Margin="28,22,28,26" />
                 </ScrollViewer>
                 <ScrollViewer VerticalScrollBarVisibility="Auto"
                               Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=settings}">
-                    <views:SettingsView Margin="32,24,32,28" />
+                    <views:SettingsView Margin="28,22,28,26" />
                 </ScrollViewer>
             </Grid>
         </Grid>

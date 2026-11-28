@@ -15,6 +15,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         _vm = new MainViewModel();
         DataContext = _vm;
+        RestoreWindowBounds();
         Closing += OnClosing;
         PreviewKeyDown += OnKeyDown;
         _vm.PropertyChanged += OnVmPropertyChanged;
@@ -36,9 +37,49 @@ public partial class MainWindow : Window
             new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(200)) { EasingFunction = ease });
     }
 
+    /// <summary>恢复上次的窗口大小/位置，并保证不会跑到屏幕外面。</summary>
+    private void RestoreWindowBounds()
+    {
+        var s = App.Settings;
+        var area = SystemParameters.WorkArea;
+
+        if (s.WindowWidth is double w && s.WindowHeight is double h && w >= MinWidth && h >= MinHeight)
+        {
+            Width = Math.Min(w, area.Width);
+            Height = Math.Min(h, area.Height);
+        }
+
+        if (s.WindowLeft is double l && s.WindowTop is double t
+            && l > area.Left - 8 && t > area.Top - 8
+            && l < area.Right - 120 && t < area.Bottom - 120)
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = l;
+            Top = t;
+        }
+
+        if (s.WindowMaximized) WindowState = WindowState.Maximized;
+    }
+
+    private void SaveWindowBounds()
+    {
+        var s = App.Settings;
+        var bounds = WindowState == WindowState.Maximized && !double.IsNaN(RestoreBounds.Width)
+            ? RestoreBounds
+            : new Rect(Left, Top, Width, Height);
+
+        s.WindowWidth = bounds.Width;
+        s.WindowHeight = bounds.Height;
+        s.WindowLeft = bounds.Left;
+        s.WindowTop = bounds.Top;
+        s.WindowMaximized = WindowState == WindowState.Maximized;
+    }
+
     private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
+        try { SaveWindowBounds(); } catch { }
         try { _vm.SaveBeforeExit(); } catch { }
+        try { Services.AppSettingsService.Save(App.Settings); } catch { }
     }
 
     private void OnKeyDown(object sender, KeyEventArgs e)
@@ -52,6 +93,11 @@ public partial class MainWindow : Window
                 case Key.Z: _vm.UndoCommand.Execute(null); e.Handled = true; break;
                 case Key.F: FocusSearch(); e.Handled = true; break;
             }
+        }
+        else if (e.Key == Key.Enter && e.KeyboardDevice.Modifiers == ModifierKeys.Control && _vm.IsPanelOpen)
+        {
+            _vm.SaveEditCommand.Execute(null);
+            e.Handled = true;
         }
         else if (e.Key == Key.Escape && _vm.IsPanelOpen)
         {

@@ -54,6 +54,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="🔍" Margin="12,0,6,0" VerticalAlignment="Center" Opacity="0.6" />
                     <TextBox x:Name="SearchBox" Grid.Column="1" Style="{StaticResource InputFlat}" Tag="搜索考试名称或科目…"
+                             PreviewKeyDown="SearchBox_PreviewKeyDown"
                              Background="Transparent" BorderThickness="0" MinHeight="0" Padding="0"
                              Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
                     <Button Grid.Column="2" Style="{StaticResource BtnIcon}" Content="✕" Width="28" Height="28"
@@ -85,7 +86,7 @@
                             <Border Style="{StaticResource Card}" Padding="0" Margin="0,0,0,14">
                                 <StackPanel>
                                     <!-- 卡片头 -->
-                                    <Grid Margin="20,16,12,14">
+                                    <Grid Margin="20,16,12,14" Background="Transparent" MouseLeftButtonDown="ExamHeader_MouseDown" ToolTip="点击展开 / 收起科目明细">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />

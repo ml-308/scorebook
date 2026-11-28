@@ -10,6 +10,13 @@ public sealed class AppSettings
     public string Theme { get; set; } = "system";
     public bool BackupEnabled { get; set; } = true;
     public List<string> RecentFiles { get; set; } = new();
+
+    // 窗口记忆
+    public double? WindowWidth { get; set; }
+    public double? WindowHeight { get; set; }
+    public double? WindowLeft { get; set; }
+    public double? WindowTop { get; set; }
+    public bool WindowMaximized { get; set; }
 }
 
 public static class AppSettingsService

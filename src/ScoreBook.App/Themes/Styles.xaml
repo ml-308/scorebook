@@ -86,13 +86,13 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Padding" Value="18,0" />
+        <Setter Property="Padding" Value="16,0" />
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="bd" Background="{TemplateBinding Background}"
-                            CornerRadius="500"
+                            CornerRadius="{StaticResource RadiusControl}"
                             SnapsToDevicePixels="True">
                         <Border.RenderTransform>
                             <ScaleTransform x:Name="sc" ScaleX="1" ScaleY="1" />
@@ -254,7 +254,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="bd" Background="{DynamicResource ButtonGhost}" CornerRadius="500"
+                    <Border x:Name="bd" Background="{DynamicResource ButtonGhost}" CornerRadius="{StaticResource RadiusControl}"
                             Padding="12,6" SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>

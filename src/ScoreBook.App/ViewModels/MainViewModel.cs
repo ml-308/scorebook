@@ -75,6 +75,11 @@ public sealed class MainViewModel : ObservableObject
         ImportCsvCommand = new RelayCommand(ImportCsv);
         ToggleBackupCommand = new RelayCommand(_ => { BackupEnabled = !BackupEnabled; });
         SearchClearCommand = new RelayCommand(() => SearchText = "");
+        CheckUpdateCommand = new RelayCommand(CheckUpdate, () => !IsCheckingUpdate);
+        OpenReleaseCommand = new RelayCommand(() => UpdateService.OpenUrl(
+            string.IsNullOrEmpty(_releaseUrl) ? "https://github.com/" + UpdateService.RepoOwner + "/" + UpdateService.RepoName + "/releases" : _releaseUrl));
+        OpenDownloadCommand = new RelayCommand(() => UpdateService.OpenUrl(
+            string.IsNullOrEmpty(_downloadUrl) ? "https://github.com/" + UpdateService.RepoOwner + "/" + UpdateService.RepoName + "/releases/latest" : _downloadUrl));
         SetSortCommand = new RelayCommand(p => SortKey = p?.ToString() ?? "date");
 
         LoadFromDisk(_filePath);
@@ -235,6 +240,9 @@ public sealed class MainViewModel : ObservableObject
     public RelayCommand ToggleBackupCommand { get; }
     public RelayCommand SearchClearCommand { get; }
     public RelayCommand SetSortCommand { get; }
+    public RelayCommand CheckUpdateCommand { get; }
+    public RelayCommand OpenReleaseCommand { get; }
+    public RelayCommand OpenDownloadCommand { get; }
 
     // ---------------- 编辑面板 ----------------
 
@@ -670,6 +678,72 @@ public sealed class MainViewModel : ObservableObject
                 ShowToast("导入完成");
         }
         catch (Exception ex) { ShowToast("导入失败：" + ex.Message, true); }
+    }
+
+    // ---------------- 更新 ----------------
+
+    private bool _isCheckingUpdate;
+    private string _updateStatus = "";
+    private bool _updateAvailable;
+    private string _releaseUrl = "";
+    private string _downloadUrl = "";
+
+    public string AppVersion => UpdateService.CurrentVersion;
+    public string AppVersionText => "版本 " + AppVersion;
+
+    public bool IsCheckingUpdate
+    {
+        get => _isCheckingUpdate;
+        private set { if (Set(ref _isCheckingUpdate, value)) { OnPropertyChanged(nameof(CheckUpdateText)); CheckUpdateCommand?.RaiseCanExecuteChanged(); } }
+    }
+
+    public string CheckUpdateText => IsCheckingUpdate ? "正在检查…" : "检查更新";
+
+    public string UpdateStatus { get => _updateStatus; private set => Set(ref _updateStatus, value); }
+    public bool UpdateAvailable { get => _updateAvailable; private set => Set(ref _updateAvailable, value); }
+    public bool HasUpdateStatus => !string.IsNullOrWhiteSpace(UpdateStatus);
+
+    private async void CheckUpdate()
+    {
+        if (IsCheckingUpdate) return;
+        IsCheckingUpdate = true;
+        UpdateAvailable = false;
+        UpdateStatus = "正在检查更新…";
+        OnPropertyChanged(nameof(HasUpdateStatus));
+
+        try
+        {
+            var info = await UpdateService.CheckAsync();
+            _releaseUrl = info.ReleaseUrl;
+            _downloadUrl = info.DownloadUrl;
+
+            if (!string.IsNullOrEmpty(info.Error))
+            {
+                UpdateStatus = "检查失败：" + info.Error;
+            }
+            else if (info.HasUpdate)
+            {
+                UpdateAvailable = true;
+                UpdateStatus = string.IsNullOrEmpty(info.LatestVersion)
+                    ? "发现新版本"
+                    : $"发现新版本 {info.LatestVersion}（当前 {info.CurrentVersion}）";
+                ShowToast("有可用的新版本 " + info.LatestVersion);
+            }
+            else
+            {
+                UpdateStatus = $"已是最新版本（{info.CurrentVersion}）";
+                ShowToast("已是最新版本");
+            }
+        }
+        catch (Exception ex)
+        {
+            UpdateStatus = "检查失败：" + ex.Message;
+        }
+        finally
+        {
+            IsCheckingUpdate = false;
+            OnPropertyChanged(nameof(HasUpdateStatus));
+        }
     }
 
     // ---------------- 主题 ----------------
